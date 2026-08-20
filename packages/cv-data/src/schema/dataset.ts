@@ -2,6 +2,7 @@ import { z } from "zod";
 import { credentialSchema, educationSchema, languageSchema } from "./education";
 import { evidenceSchema } from "./evidence";
 import { experienceSchema } from "./experience";
+import { collectIntegrityIssues, integrityErrors } from "./integrity";
 import { isoDate, localized, localizedText } from "./primitives";
 import { profileSchema } from "./profile";
 import { projectSchema } from "./project";
@@ -52,3 +53,20 @@ export const datasetShape = z.strictObject({
 });
 
 export type Dataset = z.infer<typeof datasetShape>;
+
+/**
+ * The full schema: shape plus referential integrity.
+ *
+ * Parsing costs a few milliseconds and runs in exactly two places — a Vitest
+ * test and the CI validation script. Production never parses; the data was
+ * already validated at merge. Zod here is a gate, not middleware.
+ *
+ * Only `error` issues fail the parse. Warnings — today, evidence declared but
+ * not yet cited — are reported by the validation script, so that writing the
+ * evidence registry and the claims that use it can be two separate commits.
+ */
+export const datasetSchema = datasetShape.superRefine((dataset, ctx) => {
+  for (const issue of integrityErrors(collectIntegrityIssues(dataset))) {
+    ctx.addIssue({ code: "custom", message: issue.message, path: issue.path });
+  }
+});

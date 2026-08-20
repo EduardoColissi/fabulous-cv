@@ -3,6 +3,7 @@ export * from "./dataset";
 export * from "./education";
 export * from "./evidence";
 export * from "./experience";
+export * from "./integrity";
 export * from "./location";
 export * from "./primitives";
 export * from "./profile";
