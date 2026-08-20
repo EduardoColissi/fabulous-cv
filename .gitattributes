@@ -1,0 +1,14 @@
+# LF in the working tree, on every system.
+#
+# This machine has `core.autocrlf=true` globally. Without this file every
+# checkout materialises the tree as CRLF, Biome (which formats to LF) rejects
+# every file, and `pnpm verify` goes red without anyone touching code. CI would
+# not catch it: it runs on Linux, where the conversion never happens.
+* text=auto eol=lf
+
+# Binaries are never converted.
+*.woff2 binary
+*.ico   binary
+*.png   binary
+*.jpg   binary
+*.pdf   binary

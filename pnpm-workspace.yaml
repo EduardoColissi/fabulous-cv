@@ -1,0 +1,13 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+# esbuild needs its postinstall to download the platform binary. Without this,
+# vitest fails at runtime while the build stays green — the failure looks like a
+# code error but is not one. See Geral/learnings.md, 2026-06-08.
+onlyBuiltDependencies:
+  - esbuild
+
+ignoredBuiltDependencies:
+  - sharp
+  - unrs-resolver

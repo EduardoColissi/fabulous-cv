@@ -1,0 +1,26 @@
+{
+  "name": "fabulous-cv",
+  "version": "0.0.0",
+  "private": true,
+  "packageManager": "pnpm@10.33.2",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "e2e": "turbo run e2e",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "format": "biome format --write .",
+    "verify": "pnpm typecheck && pnpm lint && pnpm test",
+    "clean": "node -e \"for (const p of ['apps/web/.next', '.turbo']) require('node:fs').rmSync(p, { recursive: true, force: true })\""
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.5.9",
+    "turbo": "^2.10.11",
+    "typescript": "^5.9.3"
+  }
+}
