@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+/*
+ * Packages ship raw TypeScript that may carry class names of its own. Without
+ * this, a class used outside apps/web silently never reaches the bundle.
+ */
+@source "../../../../packages";
+
+@theme {
+  --color-ink: oklch(0.16 0.01 260);
+  --color-paper: oklch(0.98 0.005 260);
+}
